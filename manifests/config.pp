@@ -41,15 +41,15 @@ class powerdns::config {
   $config_mode  = pick($::powerdns::config_mode,  '0600')
   $config_path  = pick($::powerdns::config_path,  $default_config_path)
 
-  validate_bool($config_purge)
+  assert_type(Boolean, $config_purge)
 
-  validate_string($config_owner)
-  validate_string($config_group)
-  validate_string($config_mode)
+  assert_type(String, $config_owner)
+  assert_type(String, $config_group)
+  assert_type(String, $config_mode)
 
-  validate_absolute_path($config_path)
+  assert_type(Stdlib::Absolutepath, $config_path)
 
-  validate_absolute_path($module_path)
+  assert_type(Stdlib::Absolutepath, $module_path)
 
   file { $config_path:
     ensure  => directory,

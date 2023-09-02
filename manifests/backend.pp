@@ -16,10 +16,8 @@
 #
 
 define powerdns::backend (
-  $options = {},
+  Hash $options = {},
 ) {
-  validate_string($name)
-
   # Construct the backend class name.
   $backend = "::powerdns::backend::${name}"
 

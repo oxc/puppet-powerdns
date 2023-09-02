@@ -24,12 +24,12 @@ class powerdns::service {
   $service_ensure = pick($::powerdns::service_ensure, 'running')
   $service_enable = pick($::powerdns::service_enable, true)
 
-  validate_string($service_name)
+  assert_type(String, $service_name)
 
-  validate_string($service_ensure)
-  validate_re($service_ensure, '^(running|stopped|[._0-9a-zA-Z:-]+)$')
+  assert_type(String, $service_ensure)
+  assert_type(Pattern['^(running|stopped|[._0-9a-zA-Z:-]+)$'], $service_ensure)
 
-  validate_bool($service_enable)
+  assert_type(Boolean, $service_enable)
 
   service { $service_name:
     ensure => $service_ensure,

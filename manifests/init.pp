@@ -16,7 +16,7 @@
 #
 
 class powerdns (
-  $settings        = {},
+  Hash $settings        = {},
   $master          = undef,
   $slave           = undef,
   $setuid          = undef,
@@ -38,16 +38,14 @@ class powerdns (
     fail('This module requires the use of Puppet v3.7.0 or newer.')
   }
 
-  validate_hash($settings)
-
   if $master and $slave {
-    validate_bool($master)
-    validate_bool($slave)
+    assert_type(Boolean, $master)
+    assert_type(Boolean, $slave)
   }
 
   if $setuid and $setgid {
-    validate_string($setuid)
-    validate_string($setgid)
+    assert_type(String, $setuid)
+    assert_type(String, $setgid)
   }
 
   contain '::powerdns::install'

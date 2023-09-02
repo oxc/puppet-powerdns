@@ -38,10 +38,9 @@ class powerdns::install {
   $package_name   = pick($::powerdns::package_name, $default_package_name)
   $package_ensure = pick($::powerdns::package_ensure, 'installed')
 
-  validate_string($package_name)
+  assert_type(String, $package_name)
 
-  validate_string($package_ensure)
-  validate_re($package_ensure, '^(present|latest|nstalled|[._0-9a-zA-Z:-]+)$')
+  assert_type(Pattern['^(present|latest|nstalled|[._0-9a-zA-Z:-]+)$'], $package_ensure)
 
   package { $package_name:
     ensure => $package_ensure,
