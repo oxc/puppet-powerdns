@@ -20,23 +20,23 @@ class powerdns::install {
     fail("Use of private class ${name} from ${caller_module_name}")
   }
 
-  if $::osfamily == 'RedHat' and defined('::epel') {
+  if $facts['os']['family'] == 'RedHat' and defined('epel') {
     warning('This module requires EPEL on RedHat-based distributions.')
   }
 
-  $default_package_name   = $::osfamily ? {
+  $default_package_name   = $facts['os']['family'] ? {
     'Debian'    => 'pdns-server',
     'RedHat'    => 'pdns',
     'ArchLinux' => 'powerdns',
   }
 
-  $manage_backend_packages = $::osfamily ? {
+  $manage_backend_packages = $facts['os']['family'] ? {
     'ArchLinux' => false,
     default     => true,
   }
 
-  $package_name   = pick($::powerdns::package_name, $default_package_name)
-  $package_ensure = pick($::powerdns::package_ensure, 'installed')
+  $package_name   = pick($powerdns::package_name, $default_package_name)
+  $package_ensure = pick($powerdns::package_ensure, 'installed')
 
   assert_type(String, $package_name)
 

@@ -20,9 +20,9 @@ class powerdns::service {
     fail("Use of private class ${name} from ${caller_module_name}")
   }
 
-  $service_name   = pick($::powerdns::service_name,   'pdns')
-  $service_ensure = pick($::powerdns::service_ensure, 'running')
-  $service_enable = pick($::powerdns::service_enable, true)
+  $service_name   = pick($powerdns::service_name,   'pdns')
+  $service_ensure = pick($powerdns::service_ensure, 'running')
+  $service_enable = pick($powerdns::service_enable, true)
 
   assert_type(String, $service_name)
 

@@ -21,7 +21,7 @@ define powerdns::setting (
   $value  = undef,
 ) {
   concat::fragment { $name:
-    target  => "${::powerdns::config::config_path}/pdns.conf",
+    target  => "${powerdns::config::config_path}/pdns.conf",
     content => "${parameter}=${value}\n",
     order   => "${parameter}",
   }

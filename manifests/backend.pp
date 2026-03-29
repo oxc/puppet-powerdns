@@ -19,7 +19,7 @@ define powerdns::backend (
   Hash $options = {},
 ) {
   # Construct the backend class name.
-  $backend = "::powerdns::backend::${name}"
+  $backend = "powerdns::backend::${name}"
 
   # If the backend doesn't exist, it's not supported.
   if defined($backend) == false {
@@ -27,12 +27,12 @@ define powerdns::backend (
   }
 
   # Ensure PowerDNS is installed before the backend is evaluated.
-  Class['::powerdns::install'] -> Class[$backend]
+  Class['powerdns::install'] -> Class[$backend]
 
   # Ensure the backend notifies PowerDNS when things change.
-  Class[$backend] ~> Class['::powerdns::service']
+  Class[$backend] ~> Class['powerdns::service']
 
   # Evaluate the backend with any specified options.
-  $class = { "::powerdns::backend::${name}" => $options }
+  $class = { "powerdns::backend::${name}" => $options }
   create_resources('class', $class)
 }

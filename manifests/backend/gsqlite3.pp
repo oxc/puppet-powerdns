@@ -21,14 +21,14 @@ class powerdns::backend::gsqlite3 (
   $foreign_keys,
   $dnssec = 'no'
 ) {
-  if $::powerdns::install::manage_backend_packages {
-    $backend_package_name = $::osfamily ? {
+  if $powerdns::install::manage_backend_packages {
+    $backend_package_name = $facts['os']['family'] ? {
       'Debian' => 'pdns-backend-sqlite3',
       'RedHat' => 'pdns-backend-sqlite'
     }
 
     package { $backend_package_name:
-      ensure => $::powerdns::install::package_ensure,
+      ensure => $powerdns::install::package_ensure,
     }
   }
 
@@ -42,8 +42,8 @@ class powerdns::backend::gsqlite3 (
   file { "${::powerdns::config::config_path}/pdns.d/gsqlite3.conf":
     ensure  => present,
     content => template("${module_name}/backend.conf.erb"),
-    owner   => $::powerdns::config::config_owner,
-    group   => $::powerdns::config::config_group,
-    mode    => $::powerdns::config::config_mode,
+    owner   => $powerdns::config::config_owner,
+    group   => $powerdns::config::config_group,
+    mode    => $powerdns::config::config_mode,
   }
 }

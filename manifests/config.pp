@@ -20,26 +20,26 @@ class powerdns::config {
     fail("Use of private class ${name} from ${caller_module_name}")
   }
 
-  $default_config_path = $::osfamily ? {
+  $default_config_path = $facts['os']['family'] ? {
     'Debian'    => '/etc/powerdns',
     'RedHat'    => '/etc/pdns',
     'ArchLinux' => '/etc/powerdns',
     default     => undef,
   }
 
-  $default_module_path = $::osfamily ? {
+  $default_module_path = $facts['os']['family'] ? {
     'Debian'    => '/usr/lib/x86_64-linux-gnu/pdns',
     'RedHat'    => '/usr/lib64/pdns',
     'ArchLinux' => '/usr/lib/powerdns',
   }
 
-  $module_path = pick($::powerdns::module_path, $default_module_path)
+  $module_path = pick($powerdns::module_path, $default_module_path)
 
-  $config_purge = pick($::powerdns::config_purge, true)
-  $config_owner = pick($::powerdns::config_owner, 'root')
-  $config_group = pick($::powerdns::config_group, 'root')
-  $config_mode  = pick($::powerdns::config_mode,  '0600')
-  $config_path  = pick($::powerdns::config_path,  $default_config_path)
+  $config_purge = pick($powerdns::config_purge, true)
+  $config_owner = pick($powerdns::config_owner, 'root')
+  $config_group = pick($powerdns::config_group, 'root')
+  $config_mode  = pick($powerdns::config_mode,  '0600')
+  $config_path  = pick($powerdns::config_path,  $default_config_path)
 
   assert_type(Boolean, $config_purge)
 
@@ -109,30 +109,30 @@ class powerdns::config {
     }
   }
 
-  if $::powerdns::master {
+  if $powerdns::master {
     powerdns::setting { 'master':
       value => 'yes',
     }
   }
 
-  if $::powerdns::slave {
+  if $powerdns::slave {
     powerdns::setting { 'slave':
       value => 'yes',
     }
   }
 
-  if $::powerdns::setuid and $powerdns::setgid {
+  if $powerdns::setuid and $powerdns::setgid {
     powerdns::setting { 'setuid':
-      value => $::powerdns::setuid,
+      value => $powerdns::setuid,
     }
 
     powerdns::setting { 'setgid':
-      value => $::powerdns::setgid,
+      value => $powerdns::setgid,
     }
   }
 
-  if empty($::powerdns::settings) == false {
-    $settings = $::powerdns::settings
+  if empty($powerdns::settings) == false {
+    $settings = $powerdns::settings
     $convert  = "(@settings.inject({}){|o,(k,v)|;o[k]={'value'=>v};o})"
     $options  = parsejson(inline_template("<%= ${convert}.to_json %>"))
     create_resources('powerdns::setting', $options)

@@ -34,7 +34,7 @@ class powerdns (
   $module_path     = undef,
 ) {
   # Fail fast if we're not using a new Puppet version.
-  if versioncmp($::puppetversion, '3.7.0') < 0 {
+  if versioncmp($facts['puppetversion'], '3.7.0') < 0 {
     fail('This module requires the use of Puppet v3.7.0 or newer.')
   }
 
@@ -48,12 +48,12 @@ class powerdns (
     assert_type(String, $setgid)
   }
 
-  contain '::powerdns::install'
-  contain '::powerdns::config'
-  contain '::powerdns::service'
+  contain 'powerdns::install'
+  contain 'powerdns::config'
+  contain 'powerdns::service'
 
-  Class['::powerdns::install'] ->
-  Class['::powerdns::config'] ~>
-  Class['::powerdns::service']
+  Class['powerdns::install'] ->
+  Class['powerdns::config'] ~>
+  Class['powerdns::service']
 
 }
